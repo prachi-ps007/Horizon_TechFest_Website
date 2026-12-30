@@ -1,0 +1,50 @@
+.sched { min-height: 100svh; background: #11152b; color: #f1e8d2; font-family: Jost, sans-serif; }
+.sc-nav { position: relative; z-index: 5; min-height: 5rem; background: #171b2b; }
+.sc-window { position: relative; height: clamp(13rem, 34vh, 20rem); margin: 0 2vw; overflow: hidden; border: 10px solid #ddd8cb; border-radius: 45% 45% 1rem 1rem / 5rem 5rem 1rem 1rem; box-shadow: 0 0 0 4px #b8914f, inset 0 0 40px #000; }
+.sc-sky { width: 100%; height: 100%; object-fit: cover; }
+.sc-moon { position: absolute; left: 6%; top: 0; width: min(34%, 18rem); }
+.sc-window h1 { position: absolute; inset: auto 0 1rem; text-align: center; font: 600 clamp(2rem, 5vw, 4rem)/1.1 Fraunces, Georgia, serif; text-shadow: 0 3px 14px #000; }
+.sc-deck { display: grid; grid-template-columns: minmax(15rem, 1fr) 1.5fr minmax(15rem, 1fr); gap: 1.25rem; align-items: start; padding: 1.5rem 2vw 3rem; }
+.sc-panel { min-width: 0; padding: 1rem; background: linear-gradient(#2a3050, #1b2039); border: 3px solid #b8914f; border-radius: 1rem 1rem 2rem 2rem; box-shadow: inset 0 0 0 2px #11152b, 0 8px 0 #4a3512; }
+.sc-screen { margin: 0; padding: .75rem; list-style: none; border: 2px solid #35507a; border-radius: .75rem; background: repeating-linear-gradient(#0c1a30 0 3px, #102240 3px 4px); color: #8fe0d4; }
+.sc-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.sc-keys button { cursor: pointer; flex: 1 0 auto; padding: .55rem .7rem; font: 600 .85rem Jost, sans-serif; color: #2b2112; background: #f1e8d2; border: 2px solid #4a3512; border-radius: 6px; box-shadow: 0 4px 0 #4a3512; }
+.sc-keys button[aria-pressed="true"] { background: #e8c577; box-shadow: 0 0 14px #e8c577; translate: 0 2px; }
+.sc-readout { margin: 1rem 0; text-align: center; color: #8fe0d4; font-variant-numeric: tabular-nums; }
+.sc-radar { position: relative; width: min(100%, 17rem); aspect-ratio: 1; margin: 0 auto 1.25rem; border-radius: 50%; border: 6px solid #b8914f; background: repeating-radial-gradient(circle, #0c1a30 0 18%, #35507a 18% calc(18% + 1px)); }
+.sc-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(transparent 270deg, rgb(143 224 212 / .45)); animation: sc-spin 6s linear infinite; }
+.sc-blip { position: absolute; width: 1.5rem; height: 1.5rem; translate: -50% -50%; cursor: pointer; border-radius: 50%; border: 6px solid transparent; background: #8fe0d4 padding-box; }
+.sc-blip[aria-pressed="true"] { background-color: #ffbc36; box-shadow: 0 0 14px 2px #ffbc36; }
+.sc-log li + li { border-top: 1px dashed #35507a; }
+.sc-log button { display: grid; grid-template-columns: 4rem 1fr auto; gap: .75rem; align-items: center; width: 100%; padding: .8rem .5rem; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: 6px; }
+.sc-log button:hover, .sc-log button[aria-pressed="true"] { background: rgb(143 224 212 / .14); }
+.sc-log time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sc-log strong { display: block; color: #f1e8d2; font-size: 1.05rem; }
+.sc-log small { opacity: .8; }
+.sc-log i { width: .7rem; height: .7rem; border-radius: 50%; background: #35507a; }
+.sc-log [aria-pressed="true"] i { background: #ffbc36; box-shadow: 0 0 10px #ffbc36; }
+.sc-note { margin-top: .8rem; text-align: center; font-size: .85rem; opacity: .75; }
+.sc-monitor { text-align: center; }
+.sc-monitor img { width: 100%; height: 11rem; object-fit: contain; }
+.sc-monitor h2 { margin: .5rem 0; color: #f1e8d2; font: 600 1.7rem/1.15 Fraunces, Georgia, serif; }
+.sc-blurb { margin-top: .5rem; }
+.sc-monitor .ev-plaque { display: inline-block; margin-top: 1rem; }
+.sched button:focus-visible { outline: 3px solid #e8c577; outline-offset: 2px; }
+@keyframes sc-spin { to { rotate: 360deg; } }
+@media (max-width: 1023px) {
+  .sc-deck { grid-template-columns: 1fr; }
+  .sc-monitor { position: sticky; bottom: .5rem; }
+  .sc-monitor img, .sc-blurb, .sc-monitor .ev-plaque { display: none; }
+  .sc-monitor h2 { margin-top: 0; font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sched * { animation: none !important; } }
+
+/* Shooting stars and day-change warp */
+.sc-meteors { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sched { position: relative; }
+.sc-deck { position: relative; z-index: 2; }
+.sc-meteors span { position: absolute; width: 9rem; height: 2px; opacity: 0; border-radius: 2px; background: linear-gradient(90deg, #fff, rgb(143 224 212 / .5) 30%, transparent); filter: drop-shadow(0 0 6px #bfe9ff); animation: sc-fall linear infinite; }
+@keyframes sc-fall { 0% { transform: rotate(-35deg) translateX(0); opacity: 0; } 5% { opacity: 1; } 35%, 100% { transform: rotate(-35deg) translateX(-60vw); opacity: 0; } }
+.sc-warp { position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0; background: repeating-conic-gradient(transparent 0 5deg, rgb(200 230 255 / .8) 5.3deg, transparent 5.6deg 11deg); mask-image: radial-gradient(circle, transparent 12%, #000 60%); animation: sc-jump .7s ease-in; }
+@keyframes sc-jump { from { opacity: .9; scale: .4; } to { opacity: 0; scale: 1.8; } }
+@media (prefers-reduced-motion: reduce) { .sc-meteors, .sc-warp { display: none; } }

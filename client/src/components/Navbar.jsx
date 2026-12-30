@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 
-const links = ['Events', 'About', 'Schedule', 'Competitions', 'Workshops']
+const links = ['Events', 'About', 'Schedule']
 
 export default function Navbar() {
   return (

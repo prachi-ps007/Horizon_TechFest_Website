@@ -9,6 +9,7 @@ import PortalIntro from '../components/events/PortalIntro.jsx'
 import { EVENTS, asset } from '../data/events.js'
 import { layout, pointAt, scaleAt } from '../utils/path.js'
 import '../styles/events.css'
+import '../styles/event-details.css'
 
 gsap.registerPlugin(ScrollTrigger)
 const DUST = Array.from({ length: 36 }, (_, i) => ({ at: (i * 6.37) % 17, off: ((i * 37) % 19) - 9 }))
@@ -92,20 +93,33 @@ export default function EventsPage() {
         <Astronaut innerRef={near} name="astronaut-upside-down" speed={9} style={{ right: '2%', top: '9%', width: 'min(17vw, 260px)', opacity: 0 }} />
 
         <div className={`ev-panel ${event ? 'show' : ''}`} inert={!event}>
-          {event && (<>
-            <h2>{event.title}</h2>
-            <p>{event.blurb}</p>
-            <button type="button" className="ev-plaque" onClick={() => { setOpen(event); dialog.current.showModal() }}>Explore event</button>
-          </>)}
+          {event && (
+            <div key={event.id} className="ev-card">
+              <span className="ev-count">{active + 1} of {EVENTS.length}</span>
+              <h2>{event.title}</h2>
+              <p>{event.blurb}</p>
+              <ul className="ev-chips">{event.items.map((x) => <li key={x}>{x}</li>)}</ul>
+              <button type="button" className="ev-plaque" onClick={() => { setOpen(event); dialog.current.showModal() }}>Explore event</button>
+            </div>
+          )}
         </div>
         <PortalIntro ref={portal} />
         <Navbar />
       </section>
       <dialog ref={dialog} className="ev-dialog" aria-label={open.title}>
-        <h2>{open.title}</h2>
-        <ul>{open.items.map((x) => <li key={x}>{x}</li>)}</ul>
-        <p>Dates and registration will be announced.</p>
-        <form method="dialog"><button className="ev-plaque">Close</button></form>
+        <div className="ev-hero">
+          <img src={asset(`banners/${open.image}.png`)} alt="" />
+          <h2>{open.title}</h2>
+          <p>{open.blurb}</p>
+        </div>
+        <div className="ev-body">
+          <ul>{open.items.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p>Dates and registration will be announced.</p>
+          <div className="ev-actions">
+            <form method="dialog"><button className="ev-plaque">Close</button></form>
+            <a href="#schedule">View schedule</a>
+          </div>
+        </div>
       </dialog>
     </main>
   )

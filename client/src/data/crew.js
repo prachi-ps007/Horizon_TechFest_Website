@@ -1,0 +1,2 @@
+// Replace with real people. photo: a file in public/assets/crew/, e.g. 'asha.jpg'
+export const CREW = [1, 2, 3, 4].map((n) => ({ id: n, name: `[Crew member ${n}]`, role: '[Role to be announced]', photo: null }))
