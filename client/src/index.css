@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Jost:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root { --cream: #f1e8d2; --ink: #171b2b; --brass: #b8914f; --gold: #e3ad35; --panel: #ddd8cb; }
+body { background: var(--panel); color: var(--ink); font-family: Jost, system-ui, sans-serif; }
+
+/* Phones and tablets */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+.nav { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .9rem .75rem; background: var(--ink); color: var(--cream); border-bottom: 3px solid var(--brass); z-index: 5; }
+.wordmark { font: 600 1.3rem Fraunces, Georgia, serif; letter-spacing: .14em; text-transform: uppercase; }
+.nav nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1rem; }
+.nav nav a { font-size: .75rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; padding: .25rem 0; border-bottom: 1px solid transparent; }
+.nav nav a:hover { border-color: var(--gold); }
+.nav nav a.plate { border: 1px solid var(--gold); padding: .25rem .7rem; }
+.viewport { position: relative; width: 100%; max-width: 40rem; margin: 0 auto; aspect-ratio: 1 / 1; max-height: 62svh; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 100%; aspect-ratio: 16 / 9; }
+.stage > .backdrop, .particles { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.backdrop { max-width: none; }
+.particles { pointer-events: none; mix-blend-mode: screen; }
+.sprite { position: absolute; height: auto; max-width: none; pointer-events: none; filter: drop-shadow(0 8px 10px rgb(10 12 24 / .35)); }
+.distant-moon { left: 53%; top: 52%; width: 7%; }
+.astronaut-floating { left: 24%; top: 5%; width: 13%; }
+.astronaut-upside-down { left: 63%; top: 3%; width: 13%; }
+.astronaut-tablet { left: 63.5%; top: 64%; width: 11.5%; }
+
+.copy { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1.25rem 1rem 2rem; }
+.copy h1 { font: 600 clamp(2.8rem, 13vw, 5rem)/1 Fraunces, Georgia, serif; text-transform: uppercase; letter-spacing: .03em; -webkit-text-stroke: 6px var(--gold); paint-order: stroke fill; text-shadow: 0 5px 0 #7a5418, 0 0 22px rgb(240 190 70 / .45); }
+.copy p { margin-top: .6rem; font-size: .85rem; letter-spacing: .16em; line-height: 1.7; text-transform: uppercase; }
+.copy .presents { margin: 0 0 .6rem; font-size: .75rem; font-weight: 600; color: #7a5418; }
+.copy .fest { margin-top: 1rem; padding-top: .8rem; border-top: 2px solid var(--gold); font-weight: 600; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
+.btn { display: block; text-align: center; padding: .7rem 1.2rem; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border: 2px solid var(--brass); border-radius: 3px; background: var(--ink); color: var(--cream); box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px rgb(184 145 79 / .7), 0 4px 0 #6d5530; transition: filter .2s, translate .2s; }
+.btn.primary { background: var(--cream); color: var(--ink); box-shadow: inset 0 0 0 2px var(--cream), inset 0 0 0 3px var(--brass), 0 4px 0 #6d5530; }
+.btn:hover { filter: brightness(1.12); translate: 0 -2px; }
+a:focus-visible { outline: 3px solid #e8b04b; outline-offset: 3px; }
+
+/* Wide screens */
+@media (min-width: 1024px) and (min-aspect-ratio: 3/2) {
+  .hero { height: 100svh; min-height: 600px; background: var(--ink); }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 36% 80% at 0 80%, rgb(10 13 26 / .92) 50%, transparent); }
+
+  .nav { position: absolute; inset: 0 0 auto; flex-direction: row; justify-content: center; min-height: 4.5rem; padding: 1rem 2.5rem; background: linear-gradient(rgb(14 17 30 / .85), transparent); border: 0; }
+  .wordmark { position: absolute; left: 2.5rem; -webkit-text-stroke: 3px #9a6b1c; paint-order: stroke fill; }
+  .nav nav { gap: 3rem; }
+  .nav nav a { font-size: .85rem; }
+  .nav nav a.plate { position: absolute; right: 2.5rem; top: 50%; translate: 0 -50%; padding: .5rem 1.2rem; border-width: 2px; }
+
+  .viewport { position: absolute; inset: 0; max-width: none; max-height: none; aspect-ratio: auto; container-type: size; }
+  .stage { width: max(100cqw, 177.78cqh); height: auto; }
+  .backdrop { filter: brightness(.9) saturate(.9); }
+  .astronaut-floating { left: 11%; top: 13%; width: 11.5%; }
+  .astronaut-upside-down { left: 75%; top: 9%; width: 14%; }
+  .astronaut-tablet { left: 72.5%; top: 60%; width: 12.5%; }
+
+  .copy { position: absolute; z-index: 2; left: 2.5vw; bottom: 4vh; max-width: 24vw; align-items: flex-start; text-align: left; padding: 0; color: var(--cream); }
+  .copy h1 { font-size: min(4.2vw, 8vh); }
+  .copy p { font-size: clamp(.65rem, .8vw, .95rem); }
+  .copy .presents { color: #f3c65a; }
+  .actions { flex-direction: column; margin-top: min(1.25rem, 2.5vh); }
+}
+
+
+/* Softer gold title border */
+.copy h1 { -webkit-text-stroke: 4px #a67c2e; text-shadow: 0 4px 0 #5c4013; }
+
+/* Filled Register button */
+.nav nav a.plate { background: #ffbc36; border-color: #452e00; color: var(--ink); font-weight: 800; border-radius: 5px; }
+.nav nav a.plate:hover { background: #ffc745; }
+
+/* Bigger astronauts */
+@media (min-width: 1024px) and (min-aspect-ratio: 3/2) {
+  .astronaut-floating { left: 12.5%; top: 17%; width: 13%; }
+  .astronaut-upside-down { left: 73.2%; top: 6%; width: 15%; }
+  .astronaut-tablet { left: 72.5%; top: 56%; width: 17%; }
+}
+
+/* Decorations: wide screens only, moon everywhere */
+.deco:not(.distant-moon) { display: none; }
+@media (min-width: 1024px) and (min-aspect-ratio: 3/2) {
+  .deco:not(.distant-moon) { display: block; filter: brightness(.82) saturate(.85) drop-shadow(0 6px 8px rgb(10 12 24 / .45)); }
+}
+
+/* Warmer, brighter spaceship */
+.backdrop,
+.portal-stage > .portal-wall,
+.portal-glass img { filter: brightness(1) saturate(1.08) sepia(.14) !important; }
+
+.sprite,
+.portal-stage > img:not(.portal-wall) { filter: brightness(1.02) sepia(.06) drop-shadow(0 8px 10px rgb(10 12 24 / .35)) !important; }
+
+/* Upside-down astronaut: smaller and further right */
+@media (min-width: 1024px) and (min-aspect-ratio: 3/2) {
+  .astronaut-upside-down,
+  .portal-stage > img[src*="upside-down"] {
+    left: 73.1% !important;
+    top: 8% !important;
+    width: 14% !important;
+  }
+}
